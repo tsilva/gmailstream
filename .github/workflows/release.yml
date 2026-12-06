@@ -54,25 +54,7 @@ jobs:
           python-version: "3.12"
       - name: Check version
         id: check-version
-        run: |
-          version="$(python - <<'PY'
-          import tomllib
-          from pathlib import Path
-
-          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
-          print(project["version"])
-          PY
-          )"
-          tag="v${version}"
-
-          echo "version=${version}" >> "${GITHUB_OUTPUT}"
-          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
-
-          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
-            echo "tag_exists=true" >> "${GITHUB_OUTPUT}"
-          else
-            echo "tag_exists=false" >> "${GITHUB_OUTPUT}"
-          fi
+        uses: tsilva/.github/.github/actions/check-version@b2de922ea54c3be72b134851aa9ca3535a72c80f
       - name: Setup uv
         if: steps.check-version.outputs.tag_exists == 'false' || inputs.publish_existing_tag
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
