@@ -6,59 +6,29 @@
   <!-- repo-tagline:end -->
 </p>
 
-gmailstream is a Python CLI for downloading Gmail messages through OAuth2. It uses named profiles so each export can keep its own Gmail search query, credentials, mode, and target directory.
+Gmailstream saves matching Gmail messages or attachments to disk. Each named profile keeps its own search, download mode and destination. Later runs fetch new matches.
 
-Use it to archive full `.eml` messages or save attachments from messages matched by Gmail search filters such as `from:`, `has:attachment`, `after:`, labels, and other Gmail query syntax.
+## Export a small batch
 
-## Install
+Use Python 3.12 or later and uv. [Create a Google OAuth client](https://github.com/tsilva/gmailstream/blob/main/docs/credentials-guide.md) and keep its `credentials.json`, OAuth tokens and exported mail private.
 
-```bash
+```sh
 git clone https://github.com/tsilva/gmailstream.git
 cd gmailstream
-uv tool install . --force --no-cache
+uv tool install .
+gmailstream profiles init receipts
 ```
 
-Create and authorize a profile, then run it:
+Choose the credentials file, a narrow Gmail search such as `has:attachment newer_than:7d`, a private output folder and full-message mode. Authorize the intended account.
 
-```bash
-gmailstream profiles init my-profile
-gmailstream --profile my-profile
+```sh
+gmailstream --profile receipts
 ```
 
-The init flow prompts for a Gmail filter, output directory, download mode, and a Google OAuth `credentials.json` file. See [Creating OAuth Credentials](docs/credentials-guide.md) for the Google Cloud setup.
+For each match, open the dated folder under your destination to find `message.eml`, `metadata.json` and any attachments.
 
-## Commands
-
-```bash
-uv sync                                           # install development dependencies
-uv tool install . --force --no-cache              # install the CLI from this checkout
-gmailstream --profile <profile>                   # download new matching messages
-gmailstream --profile <profile> --from 2024-01-01 # limit by start date
-gmailstream --profile <profile> --to 2024-12-31   # limit by end date
-gmailstream --verbose --profile <profile>         # enable debug logging
-gmailstream --profile-dir /path --profile <name>  # use a custom profiles directory
-gmailstream profiles list                         # list profiles
-gmailstream profiles init <name>                  # create and authenticate a profile
-gmailstream profiles show <name>                  # print profile config
-```
-
-## Notes
-
-- Requires Python 3.12+ and `uv`.
-- Profiles live in `~/.config/gmailstream/profiles/` by default. Override this with `--profile-dir` or `GMAIL_STREAMER_PROFILE_DIR`.
-- Environment variables are loaded from `~/.config/gmailstream/.env` when present. Existing shell environment variables take priority.
-- A profile can also be passed as a direct path to an existing profile directory.
-- The legacy `gmailstream run <profile>` command still works.
-- Each profile contains `config.yaml`, user-supplied `credentials.json`, and auto-generated `token.json`.
-- `mode: full` saves `message.eml`, attachments, and `metadata.json`. `mode: attachments_only` saves attachments plus `metadata.json`.
-- Downloads are organized under the target directory as `YYYY-MM/YYYY-MM-DD - subject - shortid/`.
-- Runs are incremental by default. Explicit `--from` or `--to` date ranges search that date range and skip files already present there.
-- `credentials.json`, `token.json`, and downloaded email exports are sensitive local files. On POSIX systems, gmailstream writes them with user-only permissions, and credentials/tokens are ignored by git.
-
-## Architecture
-
-![gmailstream architecture diagram](./architecture.png)
+[Profiles, date filters and attachment mode](https://github.com/tsilva/gmailstream/blob/main/docs/guide.md)
 
 ## License
 
-[MIT](LICENSE)
+[MIT License](https://github.com/tsilva/gmailstream/blob/main/LICENSE).
