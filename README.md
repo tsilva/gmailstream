@@ -6,6 +6,13 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://github.com/tsilva/gmailstream/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/tsilva/gmailstream/ci.yml?branch=main&amp;label=CI" alt="CI workflow status on main" /></a>
+  <a href="https://pypi.org/project/gmailstream/"><img src="https://img.shields.io/pypi/v/gmailstream?label=PyPI" alt="Latest gmailstream version on PyPI" /></a>
+  <a href="https://github.com/tsilva/gmailstream/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-%E2%89%A53.12-blue" alt="Python 3.12 or newer" /></a>
+  <a href="https://github.com/tsilva/gmailstream/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT license" /></a>
+</p>
+
 Gmailstream saves matching Gmail messages or attachments to disk. Each named profile keeps its own search, download mode and destination. Later runs fetch new matches.
 
 ## Export a small batch
