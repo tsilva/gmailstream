@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
+      - uses: tsilva/.github/.github/actions/setup-python-uv@c73183789a39ae9cb2543ae5c3059c8cbe64121a
         with:
           python-version: "3.12"
           enable-cache: "true"
@@ -53,14 +53,14 @@ jobs:
       - name: Check version
         id: check-version
         uses: tsilva/.github/.github/actions/check-version@c73183789a39ae9cb2543ae5c3059c8cbe64121a
-      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
+      - uses: tsilva/.github/.github/actions/setup-python-uv@c73183789a39ae9cb2543ae5c3059c8cbe64121a
         if: steps.check-version.outputs.tag_exists == 'false' || inputs.publish_existing_tag
         with:
           uv-only: "true"
           enable-cache: "true"
       - name: Build and verify package artifacts
         if: steps.check-version.outputs.tag_exists == 'false' || inputs.publish_existing_tag
-        uses: tsilva/.github/.github/actions/python-release-artifacts@8d641bed8870649b574620247d080acac86c9208
+        uses: tsilva/.github/.github/actions/python-release-artifacts@c73183789a39ae9cb2543ae5c3059c8cbe64121a
 
   release:
     needs: [build]
